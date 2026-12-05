@@ -1,0 +1,21 @@
+progressbar {
+  opacity: 0.85;
+}
+
+progressbar trough {
+  min-height: 4px;
+  border-radius: 0;
+  background: transparent;
+}
+
+progressbar progress {
+  min-height: 4px;
+  border-radius: 0;
+  background-color: rgba(122, 162, 247, 0.7);
+  box-shadow: 0 0 10px 2px rgba(122, 162, 247, 0.8);
+}
+
+progressbar.error progress {
+  background-color: rgba(247, 118, 142, 0.7);
+  box-shadow: 0 0 10px 2px rgba(247, 118, 142, 0.8);
+}
