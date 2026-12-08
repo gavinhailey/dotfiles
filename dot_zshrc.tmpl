@@ -105,7 +105,7 @@ export EZA_CONFIG_DIR=$XDG_CONFIG_HOME/eza
 
 
 {{- if eq .host "work" }}
-export ZSCALER_CA_BUNDLE="$XDG_DATA_HOME/ca-certificates/zscaler.crt"
+export ZSCALER_CA_BUNDLE="$XDG_DATA_HOME/ca-certificates/bundle.pem"
 export SSL_CERT_FILE=$ZSCALER_CA_BUNDLE
 export REQUESTS_CA_BUNDLE=$ZSCALER_CA_BUNDLE
 export AWS_CA_BUNDLE=$ZSCALER_CA_BUNDLE
