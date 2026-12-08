@@ -3,7 +3,11 @@
     "_ZO_DOCTOR": "0",
     "CLAUDE_CODE_NO_FLICKER": "1",
     "ENABLE_TOOL_SEARCH": "true",
+    {{- if eq .host "work" }}
     "ANTHROPIC_BASE_URL": ""
+    "HTTPS_PROXY": "http://127.0.0.1:3636",
+    "NODE_EXTRA_CA_CERTS": "/Users/Shared/.prompt_security/.certs/mitmproxy-ca-cert.pem"
+    {{- end }}
   },
   "permissions": {
     "allow": [
@@ -22,6 +26,7 @@
     ],
     "defaultMode": "auto"
   },
+  "enableWeakerNetworkIsolation": true,
   "model": "opus",
   "hooks": {
     "PreToolUse": [
@@ -30,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/ghailey/.cargo/bin/tokensave",
+            "command": "tokensave",
             "args": [
               "hook-pre-tool-use"
             ]
@@ -43,7 +48,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/ghailey/.cargo/bin/tokensave",
+            "command": "tokensave",
             "args": [
               "hook-stop"
             ]
@@ -56,7 +61,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/ghailey/.cargo/bin/tokensave",
+            "command": "tokensave",
             "args": [
               "hook-prompt-submit"
             ],
@@ -112,14 +117,19 @@
       ]
     },
     "excludedCommands": [
-      "gh*"
+      "gh *",
+      "pup *"
     ]
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "high",
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "xhigh",
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": "auto"
     }
   },
   "askUserQuestionTimeout": "never",
@@ -132,7 +142,14 @@
       "$defaults",
       "Bash(fd:*)",
       "Bash(eza:*)",
-      "Bash(gofmt:*)"
+      "Bash(gofmt:*)",
+      "Bash(yq:*)",
+      "Bash(kustomize:*)"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(kubectl delete:*)",
+      "Bash(flux suspend:*)"
     ]
   }
 }
