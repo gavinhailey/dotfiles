@@ -10,3 +10,5 @@ window-padding-y = 4
 macos-titlebar-style = tabs
 macos-window-shadow = false
 
+
+gtk-custom-css = /home/gavin/.config/ghostty/style.css
