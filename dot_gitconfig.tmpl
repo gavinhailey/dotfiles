@@ -1,6 +1,9 @@
 [user]
   name  = Gavin Hailey
   email = {{ .email | quote }}
+  {{- if hasKey . "signingkey" }}
+  signingkey = {{ .signingkey | quote }}
+  {{- end }}
 [core]
   pager = delta
 [interactive]
@@ -28,4 +31,11 @@
   path = ~/.config/git/tokyonight.gitconfig
 [url "ssh://git@github.com/"]
   insteadOf = https://github.com/
+
+{{- if hasKey . "signingkey" }}
+[commit]
+  gpgsign = true
+[tag]
+  gpgSign = true
+{{- end }}
 
