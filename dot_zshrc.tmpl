@@ -49,8 +49,9 @@ alias gg-dependabot="gh combine-prs --query 'author:app/dependabot'"
 alias epoch="date +%s"
 alias zshrc="chezmoi edit ~/.zshrc --apply"
 
-{{- if eq .host "work" }}
 ### credentials
+export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)
+{{- if eq .host "work" }}
 export ARTIFACTORY_USER=$(keychain-environment-variable ARTIFACTORY_USER)
 export ARTIFACTORY_TOKEN=$(keychain-environment-variable ARTIFACTORY_TOKEN)
 export JFROG_ACCESS_TOKEN=$(keychain-environment-variable ARTIFACTORY_TOKEN)
@@ -61,7 +62,6 @@ export GEM_REPO_LOGIN="${ARTIFACTORY_USER}:${ARTIFACTORY_TOKEN}"
 export MVN_REPO_LOGIN="${ARTIFACTORY_USER}:${ARTIFACTORY_TOKEN}"
 export DD_PAT=$(keychain-environment-variable DD_PAT)
 export HOMEBREW_GITHUB_API_TOKEN=$(gh auth token)
-export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token)
 export GIT_PAT_TOKEN=$(gh auth token)
 export JENKINS_URL=$(keychain-environment-variable JENKINS_URL)
 export JENKINS_USER=$(keychain-environment-variable JENKINS_USER)
