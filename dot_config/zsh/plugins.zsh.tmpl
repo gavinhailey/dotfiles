@@ -1,0 +1,11 @@
+# compinit is deferred to the first prompt by use-omz, once fpath is complete; do not call it here
+zstyle ':omz:update' mode disabled
+
+{{if eq .chezmoi.os "darwin" -}}
+source $(brew --prefix)/opt/antidote/share/antidote/antidote.zsh
+{{else if eq .chezmoi.os "linux" -}}
+source /usr/share/zsh-antidote/antidote.zsh
+{{- end}}
+antidote load
+
+zvm_after_init_commands+=('source <(fzf --zsh)')

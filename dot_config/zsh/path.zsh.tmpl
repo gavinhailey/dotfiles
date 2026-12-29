@@ -1,0 +1,11 @@
+### path stuffs
+export PATH="$HOME/.local/bin:$PATH"
+{{if eq .chezmoi.os "darwin" -}}
+export PATH="/opt/homebrew/opt/gawk/libexec/gnubin:$PATH"
+export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
+export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"
+export PATH="/opt/homebrew/opt/gnu-getopt/bin:$PATH"
+export PATH="$HOME/.moon/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$(brew --prefix libpq)/bin:$PATH"
+{{- end }}

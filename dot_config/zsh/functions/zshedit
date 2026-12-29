@@ -1,0 +1,4 @@
+#!/bin/zsh
+##? edit a ~/.config/zsh/<name>.zsh file in chezmoi, then apply it
+
+chezmoi edit --apply ~/.config/zsh/${1:?usage: zshedit <name>, e.g. zshedit env}.zsh

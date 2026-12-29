@@ -1,7 +1,9 @@
 {{- $email := promptStringOnce . "email" "Email address" -}}
+{{- $host := promptChoiceOnce . "host" "Host type" (list "work" "personal") -}}
 
 [data]
     email = {{ $email | quote }}
+    host = {{ $host | quote }}
 
 color = true
 
