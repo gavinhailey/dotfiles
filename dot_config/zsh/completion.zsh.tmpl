@@ -1,0 +1,11 @@
+zstyle ':completion:*' completer _complete _ignored _approximate
+### disable sort when completing `git checkout`
+zstyle ':completion:*:git-checkout:*' sort false
+### set descriptions format to enable group support
+zstyle ':completion:*:descriptions' format '[%d]'
+### set list-colors to enable filename colorizing
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+### let fzf-tab insert the shared prefix; same pattern as oh-my-zsh's `menu select`, to override it
+zstyle ':completion:*:*:*:*:*' menu no
+### switch group using `<` and `>`
+zstyle ':fzf-tab:*' switch-group '<' '>'

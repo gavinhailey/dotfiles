@@ -1,0 +1,62 @@
+## tools
+has() { command -v "$1" &> /dev/null }
+
+### lefthook
+if has lefthook; then
+  eval "$(lefthook completion zsh)"
+fi
+
+### switch
+if has switcher; then
+  source <(switcher init zsh)
+  source <(switch completion zsh)
+fi
+
+### ngrok
+if has ngrok; then
+  eval "$(ngrok completion)"
+fi
+
+### chezmoi
+if has chezmoi; then
+  source <(chezmoi completion zsh)
+fi
+
+### mise
+if has mise; then
+  eval "$(mise activate zsh)"
+fi
+
+### wt
+if has wt; then eval "$(command wt config shell init zsh)"; fi
+
+### uv
+if has uv; then
+  eval "$(uv generate-shell-completion zsh)"
+  eval "$(uvx --generate-shell-completion zsh)"
+  fpath+=($(uv tool dir)/*/share/zsh/site-functions(N))
+fi
+
+### golang
+export GOPATH="$HOME/.go"
+export GOBIN="$HOME/.local/bin"
+
+### bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# pnpm
+{{ if eq .chezmoi.os "darwin" -}}
+export PNPM_HOME="$HOME/Library/pnpm"
+{{ else if eq .chezmoi.os "linux" -}}
+export PNPM_HOME="$HOME/.local/share/pnpm"
+{{end -}}
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# zoxide
+eval "$(zoxide init zsh --cmd cd --hook pwd)"

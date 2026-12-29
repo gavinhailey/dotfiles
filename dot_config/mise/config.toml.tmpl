@@ -1,0 +1,10 @@
+[tools]
+{{- if eq .host "work"}}
+flux2 = "latest"
+{{- end}}
+node = "latest"
+python = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
+
