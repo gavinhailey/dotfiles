@@ -1,5 +1,7 @@
 # compinit is deferred to the first prompt by use-omz, once fpath is complete; do not call it here
 zstyle ':omz:update' mode disabled
+# wrap widgets once instead of before every prompt
+ZSH_AUTOSUGGEST_MANUAL_REBIND=1
 
 {{if eq .chezmoi.os "darwin" -}}
 source $(brew --prefix)/opt/antidote/share/antidote/antidote.zsh
