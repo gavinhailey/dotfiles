@@ -17,11 +17,6 @@ if has ngrok; then
   eval "$(ngrok completion)"
 fi
 
-### chezmoi
-if has chezmoi; then
-  source <(chezmoi completion zsh)
-fi
-
 ### mise
 if has mise; then
   eval "$(mise activate zsh)"
