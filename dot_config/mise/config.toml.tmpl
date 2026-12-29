@@ -1,10 +1,9 @@
 [tools]
-flux2 = "2.8.8"
-gemini-cli = "latest"
-"github:lynaghk/vibe" = "latest"
-node = "24"
-python = "3.14.0"
-terraform-docs = "0.20.0"
+{{- if eq .host "work"}}
+flux2 = "latest"
+{{- end}}
+node = "latest"
+python = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node"]
