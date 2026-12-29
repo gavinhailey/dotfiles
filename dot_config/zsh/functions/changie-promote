@@ -1,0 +1,19 @@
+#!/bin/zsh
+##? promote the newest rc notes to the main release; --prune deletes that version's rc's
+
+# vim: ft=zsh sw=2 ts=2 et
+
+local -a prune
+zparseopts -D -F -- -prune=prune || return 1
+
+local version=${1:?usage: changie-promote [--prune] vX.Y.Z}
+local target=.changes/$version.md
+local -a rcs=(.changes/$version-rc.*.md(Nn))
+
+(( $#rcs )) || { print -u2 "no rc notes match .changes/$version-rc.*.md (run from repo root)"; return 1 }
+[[ ! -e $target ]] || { print -u2 "$target already exists"; return 1 }
+
+sed "1s/.*/## $version - $(date +%F)/" $rcs[-1] > $target || return 1
+if (( $#prune )); then rm -- $rcs || return 1; fi
+changie merge
+
