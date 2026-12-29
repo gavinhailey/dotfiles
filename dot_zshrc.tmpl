@@ -115,9 +115,9 @@ export PATH="/opt/homebrew/opt/gawk/libexec/gnubin:$PATH"
 export PATH="/opt/homebrew/opt/gnu-sed/libexec/gnubin:$PATH"
 export PATH="/opt/homebrew/opt/grep/libexec/gnubin:$PATH"
 export PATH="/opt/homebrew/opt/gnu-getopt/bin:$PATH"
-export PATH="$(brew --prefix libpq)/bin:$PATH"
 export PATH="$HOME/.moon/bin:$PATH"
-export PATH="$(brew --prefix llvm@21)/bin:$PATH"
+export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$(brew --prefix libpq)/bin:$PATH"
 {{- end }}
 
 ## completions 
@@ -158,9 +158,6 @@ if command -v uv &> /dev/null; then
   fpath+=($(uv tool dir)/*/share/zsh/site-functions(N))
 fi
 
-### rust
-export PATH=$PATH:$HOME/.cargo/bin
-
 ### golang
 export GOPATH="$HOME/.go"
 export GOBIN="$HOME/.local/bin"
@@ -169,11 +166,6 @@ export GOBIN="$HOME/.local/bin"
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
-### deno
-if [[ -f "~/.deno/env" ]]; then
-  source "~/.deno/env"
-fi
 
 # pnpm
 {{ if eq .chezmoi.os "darwin" -}}
