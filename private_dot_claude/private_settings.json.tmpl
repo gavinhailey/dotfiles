@@ -87,7 +87,8 @@
     "ponytail@ponytail": true,
     "skill-creator@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
+    "typescript-lsp@claude-plugins-official": true,
+    "codex@openai-codex": true
   },
   "extraKnownMarketplaces": {
     "ponytail": {
@@ -95,13 +96,18 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail"
       }
+    },
+    "openai-codex": {
+      "source": {
+        "source": "github",
+        "repo": "openai/codex-plugin-cc"
+      }
     }
   },
   "sandbox": {
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": false,
-    "enableWeakerNetworkIsolation": true,
     "network": {
       "allowedDomains": [
         "github.com",
@@ -118,6 +124,7 @@
         "rubygems.org"
       ]
     },
+    "enableWeakerNetworkIsolation": true,
     "excludedCommands": [
       "gh *",
       "pup *",
@@ -133,7 +140,11 @@
     },
     "claude-sonnet-5-5": {
       "autoCompactWindow": "auto"
-    }
+    },
+    "claude-opus-5-6": {
+      "effortLevel": "high",
+      "autoCompactWindow": 700000
+    },
   },
   "askUserQuestionTimeout": "never",
   "skipDangerousModePermissionPrompt": true,
