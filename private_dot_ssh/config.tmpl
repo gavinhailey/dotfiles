@@ -4,5 +4,13 @@ Host github.com
   AddKeysToAgent yes
   HostName github.com
   IdentityFile ~/.ssh/id_ed25519
+  IdentitiesOnly yes
+
+Host github-emu
+  User git
+  AddKeysToAgent yes
+  HostName github.com
+  IdentityFile ~/.ssh/id_ed25519_glxy
+  IdentitiesOnly yes
 {{- end }}
 
