@@ -1,0 +1,36 @@
+#!/bin/zsh
+##? export keychain secrets as environment variables; e.g. keychain-export DD_PAT JENKINS_TOKEN (save them with keychain-set)
+
+emulate -L zsh
+setopt extended_glob
+
+local name fd output value MATCH
+local -a match mbegin mend
+local -i MBEGIN MEND failed=0
+local -A lookups
+
+# start every lookup before reading any, so they run in parallel
+for name in "$@"; do
+  exec {fd}< <(security find-generic-password -g -a "$USER" -D "environment variable" -s "$name" 2>&1 >/dev/null)
+  lookups[$name]=$fd
+done
+
+for name fd in "${(@kv)lookups}"; do
+  output="$(<&$fd)"
+  exec {fd}<&-
+
+  if [[ $output == 'password: "'*'"' ]]; then
+    value=${${output#*\"}%\"}
+  elif [[ $output =~ '^password: 0x([[:xdigit:]]+)' ]]; then
+    # multi-line and non-ASCII values are printed as hex
+    value=${(g::)${match[1]//(#m)??/\\x$MATCH}}
+  else
+    print -ru2 -- "keychain-export: cannot read $name: $output"
+    failed=1
+    continue
+  fi
+
+  export "$name=$value"
+done
+
+return failed
