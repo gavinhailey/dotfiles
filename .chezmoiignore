@@ -10,6 +10,7 @@ README.md
 .config/gtk-4.0
 .config/mako
 .config/qt6ct
+.config/spotify-player/app.toml
 .config/btop
 .config/rofi
 {{ end }}
