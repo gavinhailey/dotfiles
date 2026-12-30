@@ -10,6 +10,7 @@ README.md
 .config/gtk-4.0
 .config/mako
 .config/qt6ct
+.icons
 .config/mimeapps.list
 .config/spotify-player/app.toml
 .config/btop

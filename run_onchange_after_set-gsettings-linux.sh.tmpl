@@ -1,0 +1,11 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+set -euo pipefail
+
+schema=org.gnome.desktop.interface
+gsettings set "$schema" color-scheme prefer-dark
+gsettings set "$schema" gtk-theme adw-gtk3-dark
+gsettings set "$schema" icon-theme Papirus-Dark
+gsettings set "$schema" cursor-theme capitaine-cursors
+gsettings set "$schema" cursor-size 24
+{{ end -}}
