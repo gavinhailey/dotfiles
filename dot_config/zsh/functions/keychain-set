@@ -1,0 +1,10 @@
+#!/bin/zsh
+##? save stdin to the keychain as an environment variable, any length or number of lines; e.g. pbpaste | keychain-set DD_PAT
+
+local name=${1:?usage: pbpaste | keychain-set NAME}
+[[ ! -t 0 ]] || { print -u2 "keychain-set: pipe the value in, e.g. pbpaste | keychain-set $name"; return 1 }
+
+local value="$(command cat)"
+[[ -n $value ]] || { print -u2 "keychain-set: refusing to save an empty value for $name"; return 1 }
+
+security add-generic-password -U -a "$USER" -D "environment variable" -s "$name" -w "$value"
