@@ -5,6 +5,9 @@ Host github.com
   HostName github.com
   IdentityFile ~/.ssh/id_ed25519
   IdentitiesOnly yes
+  ConnectTimeout 5
+  ServerAliveInterval 15
+  ServerAliveCountMax 3
 
 Host github-emu
   User git
@@ -12,5 +15,8 @@ Host github-emu
   HostName github.com
   IdentityFile ~/.ssh/id_ed25519_glxy
   IdentitiesOnly yes
+  ConnectTimeout 5
+  ServerAliveInterval 15
+  ServerAliveCountMax 3
 {{- end }}
 
