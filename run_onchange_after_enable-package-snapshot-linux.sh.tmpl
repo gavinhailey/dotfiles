@@ -1,0 +1,10 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# path unit: {{ include "dot_config/systemd/user/package-snapshot.path" | sha256sum }}
+# service unit: {{ include "dot_config/systemd/user/package-snapshot.service" | sha256sum }}
+set -euo pipefail
+
+systemctl --user daemon-reload
+systemctl --user enable package-snapshot.path
+systemctl --user restart package-snapshot.path
+{{ end -}}

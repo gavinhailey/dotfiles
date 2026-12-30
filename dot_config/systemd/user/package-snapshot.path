@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch for pacman transactions
+
+[Path]
+PathChanged=/var/lib/pacman
+
+[Install]
+WantedBy=default.target

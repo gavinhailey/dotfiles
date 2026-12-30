@@ -1,0 +1,7 @@
+[Unit]
+Description=Record installed packages in the chezmoi source directory
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/package-snapshot
+TimeoutStartSec=2h

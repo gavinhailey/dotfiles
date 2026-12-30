@@ -10,6 +10,8 @@ README.md
 .config/gtk-4.0
 .config/mako
 .config/qt6ct
+.config/systemd
+.local/bin/package-snapshot
 .icons
 .config/mimeapps.list
 .config/spotify-player/app.toml

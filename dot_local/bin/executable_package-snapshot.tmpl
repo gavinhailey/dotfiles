@@ -1,0 +1,19 @@
+#!/bin/bash
+# Record explicitly installed packages in the chezmoi source directory.
+# Restore on a new machine before other installs, which overwrite these lists
+# (git has the old ones): paru -S --needed - < pacman.txt (likewise aur.txt)
+#          xargs flatpak install flathub < flatpak.txt
+set -euo pipefail
+
+# pacman holds this lock for a whole transaction; wait for the final state
+while [[ -e /var/lib/pacman/db.lck ]]; do sleep 1; done
+
+native=$(pacman -Qqen)
+foreign=$(comm -13 <(pacman -Qqen) <(pacman -Qqe))
+flatpaks=$(flatpak list --app --columns=application | sort)
+
+dest="{{ .chezmoi.sourceDir }}/.packages"
+mkdir -p "$dest"
+printf '%s\n' "$native" > "$dest/pacman.txt"
+printf '%s\n' "$foreign" > "$dest/aur.txt"
+printf '%s\n' "$flatpaks" > "$dest/flatpak.txt"
