@@ -160,8 +160,9 @@ format = "[$symbol($version )]($style)"
 symbol = " "
 
 [kubernetes]
-format = '[$symbol$context( \($namespace\))]($style) '
-symbol = "󱃾 "
+disabled = false
+format   = '[$symbol$context( \($namespace\))]($style) '
+symbol   = "󱃾 "
 
 [lua]
 format = "[$symbol($version )]($style)"
