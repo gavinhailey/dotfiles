@@ -5,3 +5,19 @@
     [".config/nvim".pull]
         args = ["--ff-only"]
 
+
+{{ if eq .chezmoi.os "linux" }}
+[".config/hypr"]
+    type = "git-repo"
+    url = "git@github.com:gavinhailey/hypr-config.git"
+    refreshPeriod = "720h"
+    [".config/hypr".pull]
+        args = ["--ff-only"]
+
+[".config/waybar"]
+    type = "git-repo"
+    url = "git@github.com:gavinhailey/waybar-config.git"
+    refreshPeriod = "720h"
+    [".config/waybar".pull]
+        args = ["--ff-only"]
+{{ end }}
