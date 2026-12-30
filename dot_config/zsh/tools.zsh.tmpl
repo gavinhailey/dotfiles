@@ -8,8 +8,8 @@ fi
 
 ### switch
 if has switcher; then
-  source <(switcher init zsh)
-  source <(switch completion zsh)
+  cached-init switcher init zsh
+  cached-init switcher completion --cmd switch zsh
 fi
 
 ### ngrok
@@ -23,7 +23,7 @@ if has mise; then
 fi
 
 ### wt
-if has wt; then eval "$(command wt config shell init zsh)"; fi
+if has wt; then cached-init wt config shell init zsh; fi
 
 ### uv
 if has uv; then
@@ -52,4 +52,4 @@ esac
 # pnpm end
 
 # zoxide
-eval "$(zoxide init zsh --cmd cd --hook pwd)"
+cached-init zoxide init zsh --cmd cd --hook pwd

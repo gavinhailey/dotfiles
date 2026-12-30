@@ -1,0 +1,21 @@
+#!/bin/zsh
+##? source a command's output, regenerated only when its binary changes; e.g. cached-init zoxide init zsh
+# only for output that is the same in every shell; its top-level typeset/declare would become local here
+
+local binary=${commands[$1]:A}
+[[ -n $binary ]] || { print -u2 "cached-init: command not found: $1"; return 1 }
+
+local cache=${XDG_CACHE_HOME:-$HOME/.cache}/zsh/init/${(j:_:)@}.zsh
+local cached_stamp output
+local -a mtime
+zmodload -F zsh/stat b:zstat
+zstat -A mtime +mtime -- $binary || return 1
+local stamp="# $binary $mtime"
+
+[[ -r $cache ]] && read -r cached_stamp < $cache
+if [[ $cached_stamp != $stamp ]]; then
+  output="$(command "$@")" || { print -u2 "cached-init: '$*' failed"; return 1 }
+  mkdir -p ${cache:h} && print -r -- "$stamp"$'\n'"$output" > $cache.$$ && mv -f $cache.$$ $cache || return 1
+fi
+
+source $cache

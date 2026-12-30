@@ -1,4 +1,4 @@
-# Order matters: credentials needs keychain-export and completion needs LS_COLORS, both from plugins
+# Order matters: plugins provides LS_COLORS for completion and autoloads functions/ for credentials, tools and prompt
 for zsh_config in env path plugins completion credentials tools aliases prompt; do
   source "$HOME/.config/zsh/$zsh_config.zsh"
 done
