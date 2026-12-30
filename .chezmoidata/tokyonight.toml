@@ -1,5 +1,11 @@
 # Tokyo Night (night) palette, https://github.com/folke/tokyonight.nvim
 [tokyonight]
 bg = "#1a1b26"
+bg_dark = "#16161e"
+bg_highlight = "#292e42"
+black = "#15161e"
 fg = "#c0caf5"
 blue = "#7aa2f7"
+green = "#9ece6a"
+yellow = "#e0af68"
+red = "#f7768e"
