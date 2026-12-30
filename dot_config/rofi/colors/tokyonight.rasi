@@ -1,0 +1,16 @@
+/**
+ *
+ * Author : Levi Lacoss (fishyfishfish55)
+ * Github : @fishyfishfish55
+ *
+ * Colors
+ **/
+
+* {
+    background:     #15161EF2;
+    background-alt: #1A1B26F2;
+    foreground:     #C0CAF5F2;
+    selected:       #33467CF2;
+    active:         #414868F2;
+    urgent:         #F7768EF2;
+}

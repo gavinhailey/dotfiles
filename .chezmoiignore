@@ -10,4 +10,5 @@ README.md
 .config/gtk-4.0
 .config/mako
 .config/qt6ct
+.config/rofi
 {{ end }}
