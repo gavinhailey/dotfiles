@@ -167,3 +167,6 @@
     ]
   }
 }
+{{- /* Prompt Security rewrites this file on work machines with mode 0700 and no final newline */ -}}
+{{- if ne .host "work" }}
+{{ end -}}
