@@ -1,0 +1,73 @@
+#!/bin/bash
+# Record package changes made on this Mac in the shared Brewfile and push it.
+# Only changes since the last run are applied, so a Mac that is behind the
+# others never overwrites their packages. The first run just records a baseline.
+set -euo pipefail
+trap 'osascript -e "display notification \"See ~/Library/Logs/brewfile-sync.log\" with title \"brewfile-sync failed\""' ERR
+
+export PATH="/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+export LC_ALL=C HOMEBREW_NO_AUTO_UPDATE=1
+
+source_dir="{{ .chezmoi.sourceDir }}"
+shared="$source_dir/dot_config/private_homebrew/Brewfile.tmpl"
+target="$HOME/.config/homebrew/Brewfile"
+local_only="$target.local"
+baseline="$HOME/.local/state/brewfile-sync/installed"
+
+# List entries without their options, e.g. brew "valkey"
+entry_keys() { sed -nE 's/^([a-z]+ "[^"]+").*/\1/p' "$@" | sort -u; }
+
+# Print Brewfile $2 without the entries in key file $1 or their descriptions
+without_entries() {
+  awk -v keys="$1" '
+    BEGIN { while ((getline key < keys) > 0) drop[key] }
+    /^#/ { held = held $0 "\n"; next }
+    {
+      match($0, /^[a-z]+ "[^"]+"/)
+      if (!(substr($0, 1, RLENGTH) in drop)) printf "%s%s\n", held, $0
+      held = ""
+    }
+    END { printf "%s", held }
+  ' "$2"
+}
+
+# launchd fires mid-install; wait for the final state
+while pgrep -qf 'Library/Homebrew/brew.rb'; do sleep 2; done
+
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+brew bundle dump --file "$work/dump"
+entry_keys "$work/dump" > "$work/installed"
+
+if [[ ! -f $baseline ]]; then
+  mkdir -p "$(dirname "$baseline")"
+  cp "$work/installed" "$baseline"
+  exit
+fi
+if cmp -s "$baseline" "$work/installed"; then exit; fi
+
+# Start from the latest list so Macs don't conflict with each other
+git -C "$source_dir" pull --quiet --ff-only
+
+brewfiles=("$shared")
+if [[ -f $local_only ]]; then brewfiles+=("$local_only"); fi
+
+comm -23 "$baseline" "$work/installed" > "$work/removed"
+for file in "${brewfiles[@]}"; do
+  without_entries "$work/removed" "$file" > "$work/edited"
+  cmp -s "$work/edited" "$file" || cat "$work/edited" > "$file"
+done
+
+entry_keys "${brewfiles[@]}" > "$work/listed"
+comm -13 "$baseline" "$work/installed" | comm -23 - "$work/listed" > "$work/added"
+comm -23 "$work/installed" "$work/added" > "$work/not_added"
+without_entries "$work/not_added" "$work/dump" >> "$shared"
+
+cp "$work/installed" "$baseline"
+
+if ! git -C "$source_dir" diff --quiet HEAD -- "$shared"; then
+  git -C "$source_dir" commit --quiet -m "chore(packages): update Brewfile" -- "$shared"
+  git -C "$source_dir" push --quiet
+fi
+chezmoi apply "$target"

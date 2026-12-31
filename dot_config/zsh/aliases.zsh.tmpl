@@ -8,3 +8,6 @@ alias la="eza -al --git --no-user"
 alias gg-dependabot="gh combine-prs --query 'author:app/dependabot'"
 alias epoch="date +%s"
 alias zshrc="chezmoi edit --apply ~/.zshrc ~/.config/zsh/*.zsh"
+{{- if eq .chezmoi.os "darwin" }}
+alias brewfile="chezmoi edit ~/.config/homebrew/Brewfile && chezmoi apply"
+{{- end }}

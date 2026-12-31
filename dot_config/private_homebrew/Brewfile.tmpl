@@ -1,3 +1,10 @@
+# Shared by every Mac; brewfile-sync records installs and uninstalls here.
+# Packages for one Mac only go in its untracked ~/.config/homebrew/Brewfile.local
+
+{{ $local := joinPath .chezmoi.homeDir ".config/homebrew/Brewfile.local" -}}
+{{ if stat $local -}}
+{{ include $local }}
+{{ end -}}
 tap "atlassian/acli", trusted: true
 tap "danielfoehrkn/switch", trusted: { formulae: ["switcher"] }
 tap "datadog-labs/pack", "https://github.com/datadog-labs/homebrew-pack.git", trusted: true
@@ -33,14 +40,12 @@ brew "bat"
 brew "bc"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
-# Secure and free password manager for all of your devices
-brew "bitwarden-cli"
-# Yet another cross-platform graphical process/system monitor
-brew "bottom"
 # Audit Cargo.lock files for crates with security vulnerabilities
 brew "cargo-audit"
 # Object-file caching compiler wrapper
 brew "ccache"
+# Automated changelog tool for preparing releases
+brew "changie"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
 # Statistics utility to count lines of code
@@ -93,6 +98,8 @@ brew "git"
 brew "git-delta"
 # Quickly rewrite git repository history
 brew "git-filter-repo"
+# Git extension for versioning large files
+brew "git-lfs"
 # Open-source GitLab command-line tool
 brew "glab"
 # Render markdown on the CLI
@@ -199,6 +206,8 @@ brew "openssl@3"
 brew "pandoc"
 # Shell command parallelization utility
 brew "parallel"
+# Pinentry for GPG on Mac
+brew "pinentry-mac"
 # Execute binaries from Python packages in isolated environments
 brew "pipx"
 # Package compiler and linker metadata toolkit
@@ -207,6 +216,8 @@ brew "pkgconf"
 brew "playwright-cli"
 # Fast, disk space efficient package manager
 brew "pnpm"
+# Framework for managing multi-language pre-commit hooks
+brew "pre-commit"
 # Modern replacement for ps written in Rust
 brew "procs"
 # Protocol buffers (Google's data interchange format)
@@ -301,5 +312,3 @@ cargo "loc"
 cargo "oha"
 cargo "tfmcp"
 cargo "tokensave"
-npm "scriptc"
-npm "skills"

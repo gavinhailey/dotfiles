@@ -1,0 +1,12 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# agent: {{ include "private_Library/LaunchAgents/com.gavinhailey.brewfile-sync.plist.tmpl" | sha256sum }}
+set -euo pipefail
+
+label=com.gavinhailey.brewfile-sync
+if launchctl print "gui/$UID/$label" &>/dev/null; then
+  launchctl bootout "gui/$UID/$label"
+  while launchctl print "gui/$UID/$label" &>/dev/null; do sleep 1; done
+fi
+launchctl bootstrap "gui/$UID" "$HOME/Library/LaunchAgents/$label.plist"
+{{ end -}}

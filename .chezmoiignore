@@ -21,4 +21,8 @@ README.md
 
 {{ if ne .chezmoi.os "darwin" }}
 .config/zsh/functions/keychain-*
+.config/homebrew
+.local/bin/brewfile-sync
+Library
 {{ end }}
+
