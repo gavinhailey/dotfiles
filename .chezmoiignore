@@ -18,3 +18,9 @@ README.md
 .config/btop
 .config/rofi
 {{ end }}
+
+{{ if ne .chezmoi.os "darwin" }}
+.config/homebrew
+.local/bin/brewfile-sync
+Library
+{{ end }}

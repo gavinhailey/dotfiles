@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Brewfile: {{ includeTemplate "dot_config/private_homebrew/Brewfile.tmpl" . | sha256sum }}
+set -euo pipefail
+
+brew bundle install --no-upgrade --file "$HOME/.config/homebrew/Brewfile"
+{{ end -}}
